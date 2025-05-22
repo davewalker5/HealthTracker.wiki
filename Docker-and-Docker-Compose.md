@@ -76,6 +76,13 @@ docker compose --project-directory . up -d
  ✔ Container healthtrackermvc                   Started    0.8s
 ```
 
+- With the application running, browsing to the following URL should show the login page:
+
+```
+http://localhost:8084
+```
+
+- Replace the port number, 8084, with the port used for the "health-ui" in the Docker Compose file
 - To stop the application, from the same folder run the following command:
 
 ```bash
