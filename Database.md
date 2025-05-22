@@ -1,3 +1,7 @@
+## Overview
+
+![Health Tracker Database Diagram](https://github.com/davewalker5/HealthTracker/blob/main/diagrams/database-diagram.png)
+
 ## In-Memory Database
 
 An in-memory database is supported for unit testing. Please see the unit tests project for examples.
@@ -32,7 +36,7 @@ dotnet run -- --update
 The output should be similar to the following:
 
 ```
-Health Tracker Database Management Application v1.23.0.0
+Health Tracker Database Management Application v1.24.0.0
 Applied the latest database migrations
 ```
 
@@ -47,6 +51,6 @@ dotnet run -- add <username> <password>
 The output should look similar to the following:
 
 ```
-Health Tracker Database Management Application v1.23.0.0
+Health Tracker Database Management Application v1.24.0.0
 Added user <username>
 ```
