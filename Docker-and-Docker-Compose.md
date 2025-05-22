@@ -1,10 +1,11 @@
 ## Overview
 
-The Health Tracker API is available as a Docker container image. Please see the following Docker Hub repositories for more information:
+The Health Tracker API and UI are available as Docker container images. Please see the following Docker Hub repositories for more information:
 
 - [healthtrackerapisqlite](https://hub.docker.com/r/davewalker5/healthtrackerapisqlite)
+- [healthtrackermvc](https://hub.docker.com/r/davewalker5/healthtrackermvc)
 
-To run the Web Service in Docker:
+To run the UI and the associated Web Service in Docker:
 
 - Create a folder to contain the database and Docker Compose file
 - Create a database in that folder using the instructions in the "Database" section
@@ -25,6 +26,17 @@ When completed, the folder structure should look as follows:
 version: "3.7"
 
 services:
+  health-ui:
+    container_name: healthtrackermvc
+    image: davewalker5/healthtrackermvc:latest
+    restart: always
+    ports:
+      - "8084:80"
+    networks:
+      - healthtracker-network
+    depends_on:
+      - health-api
+
   health-api:
     container_name: healthtrackerservice
     image: davewalker5/healthtrackerapisqlite:latest
@@ -33,10 +45,16 @@ services:
       - "8099:80"
     volumes:
       - /home/someuser/MyApps/HealthTracker:/var/opt/healthtracker.api/
+    networks:
+      - healthtracker-network
+
+networks:
+  healthtracker-network:
+    driver: bridge
 ```
 
-- Make sure the "health-api" port number, 8099 in this example, is an unused port on the local machine
-- The example assumes that the Docker Compose file, database and RapidAPI key files are in the following folder:
+- Make sure the "health-ui" and "health-api" port numbers, 8084 and 8099 in this example, are an unused ports on the local machine
+- The example assumes that the Docker Compose file and database are in the following folder:
 
 ```
 /home/someuser/MyApps/HealthTracker
@@ -52,12 +70,10 @@ docker compose --project-directory . up -d
 - The output should look similar to this:
 
 ```
- Network healthtracker_default  Creating
- Network healthtracker_default  Created
- Container healthtrackerservice  Creating
- Container healthtrackerservice  Created
- Container healthtrackerservice  Starting
- Container healthtrackerservice  Started
+[+] Running 3/3
+ ✔ Network healthtracker_healthtracker-network  Created    0.1s 
+ ✔ Container healthtrackerservice               Started    0.4s 
+ ✔ Container healthtrackermvc                   Started    0.8s
 ```
 
 - To stop the application, from the same folder run the following command:
@@ -69,10 +85,8 @@ $ docker compose --project-directory . down
 - The output should look similar to this:
 
 ```
- Container healthtrackerservice  Stopping
- Container healthtrackerservice  Stopped
- Container healthtrackerservice  Removing
- Container healthtrackerservice  Removed
- Network healthtracker_default  Removing
- Network healthtracker_default  Removed
+[+] Running 3/3
+ ✔ Container healthtrackermvc                   Removed    0.3s 
+ ✔ Container healthtrackerservice               Removed    0.3s 
+ ✔ Network healthtracker_healthtracker-network  Removed    0.3s 
 ```
