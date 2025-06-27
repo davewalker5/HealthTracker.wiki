@@ -1,5 +1,5 @@
 > [!NOTE]
-> The intention is to add per-user profiles that will allow customisation of measurement units per user. Until that functionality is added, the following are the expected units for measurements, data items relating to measurements and personal attributes
+> The intention is to add per-user profiles that will allow customisation of measurement units per user, where appropriate. Until that functionality is added, the following are the expected units for measurements, data items relating to measurements and personal attributes
 
 ## Measurements
 
@@ -32,6 +32,7 @@
 | Food Item | Carbohydrates | g | Decimal | 1 | - |
 | Food Item | Sugar | g | Decimal | 1 | - |
 | Food Item | Fibre | g | Decimal | 1 | - |
+| Meal | Portions | count | Integer | 1 | - |
 
 
 ## Personal Attributes
